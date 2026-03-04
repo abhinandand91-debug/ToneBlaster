@@ -158,6 +158,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4829288895722001801}
   - component: {fileID: 4411471676356192480}
+  - component: {fileID: 3371793211634489449}
+  - component: {fileID: 3367423194021500706}
   m_Layer: 0
   m_Name: PlayerTank
   m_TagString: Untagged
@@ -209,6 +211,41 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &3371793211634489449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3390411770024248615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a957a56a8b964d58b28ae09898c1f3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 4411471676356192480}
+  gunPivot: {fileID: 903024471332725306}
+  moveSpeed: 5
+  aimSpeed: 90
+  minAngle: 10
+  maxAngle: 80
+--- !u!114 &3367423194021500706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3390411770024248615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7c4166c8a5b84b95abd8e6979f49a12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gunPivot: {fileID: 903024471332725306}
+  muzzlePoint: {fileID: 1307475795018051352}
+  projectilePrefab: {fileID: 5108980898177372958, guid: 730c4c0de67524344a8a701a9284ac26, type: 3}
+  launchSpeed: 14
+  cooldown: 0.3
 --- !u!1 &3901119656931874616
 GameObject:
   m_ObjectHideFlags: 0
