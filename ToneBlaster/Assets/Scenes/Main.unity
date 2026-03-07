@@ -122,6 +122,22 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &678838972 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+  m_PrefabInstance: {fileID: 4321856868517958475}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &678838975 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3371793211634489449, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+  m_PrefabInstance: {fileID: 4321856868517958475}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678838972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a957a56a8b964d58b28ae09898c1f3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1139455423
 GameObject:
   m_ObjectHideFlags: 0
@@ -352,6 +368,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3367423194021500706, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      propertyPath: inputSourceBehaviour
+      value: 
+      objectReference: {fileID: 678838975}
+    - target: {fileID: 3371793211634489449, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      propertyPath: inputSourceBehaviour
+      value: 
+      objectReference: {fileID: 678838975}
     - target: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
       propertyPath: m_Name
       value: PlayerTank
@@ -399,8 +423,77 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4321856868517958481}
+    - targetCorrespondingSourceObject: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4321856868517958483}
+    - targetCorrespondingSourceObject: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4321856868517958482}
   m_SourcePrefab: {fileID: 100100000, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+--- !u!4 &4321856868517958477 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 903024471332725306, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+  m_PrefabInstance: {fileID: 4321856868517958475}
+  m_PrefabAsset: {fileID: 0}
+--- !u!50 &4321856868517958478 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 4411471676356192480, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+  m_PrefabInstance: {fileID: 4321856868517958475}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4321856868517958481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678838972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7774969b4a134566b8b925eb97a306b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveLeftKey: 97
+  moveRightKey: 100
+  aimUpKey: 119
+  aimDownKey: 115
+  fireKey: 32
+--- !u!114 &4321856868517958482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678838972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a957a56a8b964d58b28ae09898c1f3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 4321856868517958478}
+  gunPivot: {fileID: 4321856868517958477}
+  inputSourceBehaviour: {fileID: 678838975}
+  moveSpeed: 5
+  aimSpeed: 90
+  minAngle: 10
+  maxAngle: 80
+--- !u!114 &4321856868517958483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678838972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc581ac237e9d4d13be5868083b8fe90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inputSelectionConfig: {fileID: 11400000, guid: 8503f1bf9b8b341d3b076ad7f17b34e1, type: 2}
+  keyboardTankInput: {fileID: 4321856868517958481}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

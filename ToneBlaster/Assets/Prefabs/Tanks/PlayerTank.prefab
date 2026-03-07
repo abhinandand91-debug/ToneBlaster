@@ -160,6 +160,9 @@ GameObject:
   - component: {fileID: 4411471676356192480}
   - component: {fileID: 3371793211634489449}
   - component: {fileID: 3367423194021500706}
+  - component: {fileID: 4855303398771852567}
+  - component: {fileID: 4974031668833857776}
+  - component: {fileID: 5605270919007890208}
   m_Layer: 0
   m_Name: PlayerTank
   m_TagString: Untagged
@@ -225,6 +228,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 4411471676356192480}
   gunPivot: {fileID: 903024471332725306}
+  inputSourceBehaviour: {fileID: 3371793211634489449}
   moveSpeed: 5
   aimSpeed: 90
   minAngle: 10
@@ -244,9 +248,59 @@ MonoBehaviour:
   gunPivot: {fileID: 903024471332725306}
   muzzlePoint: {fileID: 1307475795018051352}
   projectilePrefab: {fileID: 5108980898177372958, guid: 730c4c0de67524344a8a701a9284ac26, type: 3}
-  tankController: {fileID: 3371793211634489449}
+  inputSourceBehaviour: {fileID: 3371793211634489449}
   launchSpeed: 14
   cooldown: 0.3
+--- !u!114 &4855303398771852567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3390411770024248615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7774969b4a134566b8b925eb97a306b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveLeftKey: 97
+  moveRightKey: 100
+  aimUpKey: 119
+  aimDownKey: 115
+  fireKey: 32
+--- !u!114 &4974031668833857776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3390411770024248615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc581ac237e9d4d13be5868083b8fe90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inputSelectionConfig: {fileID: 11400000, guid: 8503f1bf9b8b341d3b076ad7f17b34e1, type: 2}
+  keyboardTankInput: {fileID: 4855303398771852567}
+--- !u!114 &5605270919007890208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3390411770024248615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a957a56a8b964d58b28ae09898c1f3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 4411471676356192480}
+  gunPivot: {fileID: 903024471332725306}
+  inputSourceBehaviour: {fileID: 3371793211634489449}
+  moveSpeed: 5
+  aimSpeed: 90
+  minAngle: 10
+  maxAngle: 80
 --- !u!1 &3901119656931874616
 GameObject:
   m_ObjectHideFlags: 0

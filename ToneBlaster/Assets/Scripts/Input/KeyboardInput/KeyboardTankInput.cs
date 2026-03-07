@@ -13,6 +13,21 @@ public class KeyboardTankInput : MonoBehaviour, ITankInputSource
     private void Update()
     {
         currentInputState = BuildInputState();
+
+        if (currentInputState.MoveAxis != 0)
+        {
+            Debug.Log("Move Input: " + currentInputState.MoveAxis);
+        }
+
+        if (currentInputState.AimAxis != 0)
+        {
+            Debug.Log("Aim Input: " + currentInputState.AimAxis);
+        }
+
+        if (currentInputState.FirePressed)
+        {
+            Debug.Log("Fire Pressed");
+        }
     }
 
     public TankInputState GetInputState()
