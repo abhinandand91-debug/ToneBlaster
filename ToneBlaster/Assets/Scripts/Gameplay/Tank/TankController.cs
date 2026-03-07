@@ -1,55 +1,55 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class TankController : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform gunPivot;
+    [SerializeField] private MonoBehaviour inputSourceBehaviour;
 
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float aimSpeed = 90f;
     [SerializeField] private float minAngle = 10f;
     [SerializeField] private float maxAngle = 80f;
 
+    private ITankInputSource inputSource;
+
+    private void Awake()
+    {
+        inputSource = inputSourceBehaviour as ITankInputSource;
+    }
+
     private void Update()
     {
-        HandleAim();
+        if (inputSource == null)
+        {
+            return;
+        }
+
+        TankInputState inputState = inputSource.GetInputState();
+        HandleAim(inputState);
     }
 
     private void FixedUpdate()
     {
-        HandleMovement();
+        if (inputSource == null)
+        {
+            return;
+        }
+
+        TankInputState inputState = inputSource.GetInputState();
+        HandleMovement(inputState);
     }
 
-    private void HandleMovement()
+    private void HandleMovement(TankInputState inputState)
     {
-        float move = 0f;
-
-        if (Input.GetKey(KeyCode.A))
-        {
-            move = -1f;
-        }
-        else if (Input.GetKey(KeyCode.D))
-        {
-            move = 1f;
-        }
+        float move = inputState.MoveAxis;
 
         rb.velocity = new Vector2(move * moveSpeed, 0f);
     }
 
-    private void HandleAim()
+    private void HandleAim(TankInputState inputState)
     {
-        float input = 0f;
-
-        if (Input.GetKey(KeyCode.W))
-        {
-            input = 1f;
-        }
-        else if (Input.GetKey(KeyCode.S))
-        {
-            input = -1f;
-        }
+        float input = inputState.AimAxis;
 
         if (input == 0f)
         {
