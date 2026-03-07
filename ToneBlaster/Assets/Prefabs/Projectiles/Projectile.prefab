@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 6053047330290633462}
   - component: {fileID: 955798199929682169}
   - component: {fileID: 5108980898177372958}
-  - component: {fileID: 6928498747073828843}
   - component: {fileID: 2737868513140735466}
+  - component: {fileID: -6212861395764330265}
   m_Layer: 0
   m_Name: Projectile
   m_TagString: Untagged
@@ -114,8 +114,20 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!58 &6928498747073828843
-CircleCollider2D:
+--- !u!114 &2737868513140735466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7639131734668540222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce60251f8b28a430b8cb585e14b62956, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!61 &-6212861395764330265
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -147,17 +159,15 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 10.24, y: 10.24}
+    newSize: {x: 10.24, y: 10.24}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   serializedVersion: 2
-  m_Radius: 5.12
---- !u!114 &2737868513140735466
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7639131734668540222}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce60251f8b28a430b8cb585e14b62956, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Size: {x: 10.24, y: 10.24}
+  m_EdgeRadius: 0
