@@ -5,11 +5,7 @@ public class TankController : MonoBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform gunPivot;
     [SerializeField] private MonoBehaviour inputSourceBehaviour;
-
-    [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private float aimSpeed = 90f;
-    [SerializeField] private float minAngle = 10f;
-    [SerializeField] private float maxAngle = 80f;
+    [SerializeField] private TankConfig tankConfig;
 
     private ITankInputSource inputSource;
 
@@ -25,8 +21,7 @@ public class TankController : MonoBehaviour
             return;
         }
 
-        TankInputState inputState = inputSource.GetInputState();
-        HandleAim(inputState);
+        HandleAim(inputSource.GetInputState());
     }
 
     private void FixedUpdate()
@@ -36,15 +31,12 @@ public class TankController : MonoBehaviour
             return;
         }
 
-        TankInputState inputState = inputSource.GetInputState();
-        HandleMovement(inputState);
+        HandleMovement(inputSource.GetInputState());
     }
 
     private void HandleMovement(TankInputState inputState)
     {
-        float move = inputState.MoveAxis;
-
-        rb.velocity = new Vector2(move * moveSpeed, 0f);
+        rb.velocity = new Vector2(inputState.MoveAxis * tankConfig.moveSpeed, 0f);
     }
 
     private void HandleAim(TankInputState inputState)
@@ -63,8 +55,8 @@ public class TankController : MonoBehaviour
             z -= 360f;
         }
 
-        z += input * aimSpeed * Time.deltaTime;
-        z = Mathf.Clamp(z, minAngle, maxAngle);
+        z += input * tankConfig.aimSpeed * Time.deltaTime;
+        z = Mathf.Clamp(z, tankConfig.minAngle, tankConfig.maxAngle);
 
         gunPivot.localRotation = Quaternion.Euler(0f, 0f, z);
     }

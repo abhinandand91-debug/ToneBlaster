@@ -2,28 +2,30 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    [SerializeField] private float impactRadius = 3f;
-    [SerializeField] private float maxKnockback = 8f;
-
     private TankController targetTank;
+    private ProjectileConfig projectileConfig;
 
-    public void Initialize(TankController tank)
+    public void Initialize(TankController tank, ProjectileConfig config)
     {
         targetTank = tank;
+        projectileConfig = config;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.collider.CompareTag("Ground"))
         {
-            ApplyKnockback();
+            Vector2 impactPoint = transform.position;
+
+            ApplyKnockback(impactPoint);
+
             Destroy(gameObject);
         }
     }
 
-    private void ApplyKnockback()
+    private void ApplyKnockback(Vector2 impactPoint)
     {
-        if (targetTank == null)
+        if (targetTank == null || projectileConfig == null)
         {
             return;
         }
@@ -35,22 +37,17 @@ public class Projectile : MonoBehaviour
             return;
         }
 
-        Vector2 impactPoint = transform.position;
-
         float distance = Vector2.Distance(tankRb.position, impactPoint);
 
-        if (distance > impactRadius)
+        if (distance > projectileConfig.impactRadius)
         {
             return;
         }
 
-        float strength = 1f - (distance / impactRadius);
-        float force = strength * maxKnockback;
-
+        float strength = 1f - (distance / projectileConfig.impactRadius);
+        float force = strength * projectileConfig.maxKnockback;
         float direction = Mathf.Sign(tankRb.position.x - impactPoint.x);
 
-        Vector2 knockback = new Vector2(direction * force, 0f);
-
-        tankRb.AddForce(knockback, ForceMode2D.Impulse);
+        tankRb.AddForce(new Vector2(direction * force, 0f), ForceMode2D.Impulse);
     }
 }

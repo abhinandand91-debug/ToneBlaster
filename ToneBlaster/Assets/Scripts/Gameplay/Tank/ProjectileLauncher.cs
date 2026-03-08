@@ -6,9 +6,8 @@ public class ProjectileLauncher : MonoBehaviour
     [SerializeField] private Transform muzzlePoint;
     [SerializeField] private Rigidbody2D projectilePrefab;
     [SerializeField] private MonoBehaviour inputSourceBehaviour;
-
-    [SerializeField] private float launchSpeed = 14f;
-    [SerializeField] private float cooldown = 0.3f;
+    [SerializeField] private TankController tankController;
+    [SerializeField] private ProjectileConfig projectileConfig;
 
     private ITankInputSource inputSource;
     private float lastShotTime = -999f;
@@ -35,15 +34,22 @@ public class ProjectileLauncher : MonoBehaviour
 
     private void TryFire()
     {
-        if (Time.time < lastShotTime + cooldown)
+        if (Time.time < lastShotTime + projectileConfig.cooldown)
         {
             return;
         }
 
         lastShotTime = Time.time;
 
-        Rigidbody2D projectile = Instantiate(projectilePrefab, muzzlePoint.position, Quaternion.identity);
+        Rigidbody2D projectileRb = Instantiate(projectilePrefab, muzzlePoint.position, Quaternion.identity);
 
-        projectile.velocity = (Vector2)gunPivot.right * launchSpeed;
+        projectileRb.velocity = (Vector2)gunPivot.right * projectileConfig.launchSpeed;
+
+        Projectile projectile = projectileRb.GetComponent<Projectile>();
+
+        if (projectile != null)
+        {
+            projectile.Initialize(tankController, projectileConfig);
+        }
     }
 }
