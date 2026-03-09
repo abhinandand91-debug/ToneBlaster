@@ -52,11 +52,15 @@ public class KeyboardNoteSelector : MonoBehaviour
             return;
         }
 
-        currentNote = noteMapConfig.GetNoteAtIndex(noteIndex);
+        NoteMapping selectedNote = noteMapConfig.GetNoteAtIndex(noteIndex);
 
-        if (currentNote != null)
+        if (selectedNote == null)
         {
-            Debug.Log("Selected Note: " + currentNote.noteName);
+            return;
         }
+
+        currentNote = selectedNote;
+
+        Debug.Log("Selected Note: " + selectedNote.noteName);
     }
 }

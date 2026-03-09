@@ -10,4 +10,7 @@ public class ProjectileConfig : ScriptableObject
     public float cooldown = 0.3f;
     public float impactRadius = 3f;
     public float maxKnockback = 8f;
+    
+    public float flightTime = 1.2f;
+    public float targetGroundY = -4.2f;
 }

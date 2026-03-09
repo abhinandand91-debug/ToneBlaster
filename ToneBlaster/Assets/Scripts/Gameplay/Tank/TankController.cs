@@ -4,7 +4,7 @@ public class TankController : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform gunPivot;
-    [SerializeField] private MonoBehaviour inputSourceBehaviour;
+    [SerializeField] private TankInputProvider inputSourceProvider;
     [SerializeField] private TankConfig tankConfig;
     [SerializeField] private KeyboardNoteSelector keyboardNoteSelector;
 
@@ -12,7 +12,7 @@ public class TankController : MonoBehaviour
 
     private void Awake()
     {
-        inputSource = inputSourceBehaviour as ITankInputSource;
+        inputSource = inputSourceProvider;
     }
 
     private void Update()
