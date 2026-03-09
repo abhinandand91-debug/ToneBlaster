@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 927dd0143b81149a5a41595389a93575, type: 3}
   m_Name: ProjectileConfig
   m_EditorClassIdentifier: 
-  launchSpeed: 14
+  launchSpeed: 10
   cooldown: 0.3
   impactRadius: 3
   maxKnockback: 8
+  flightTime: 1.2
+  targetGroundY: -4.2

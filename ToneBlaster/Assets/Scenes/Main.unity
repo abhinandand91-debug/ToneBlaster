@@ -357,8 +357,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   noteMapConfig: {fileID: 11400000, guid: e97472bd46f0d47c9ac2d04249159803, type: 2}
   noteMarkerPrefab: {fileID: 6188866179421483093, guid: 6bc6857495f1b423ca86e3ab65f703f7, type: 3}
-  startX: -8
-  spacing: 1.45
   groundY: -4.4
 --- !u!4 &899782747
 Transform:
@@ -548,6 +546,8 @@ MonoBehaviour:
   muzzlePoint: {fileID: 4321856868517958476}
   projectileConfig: {fileID: 11400000, guid: 1e61c6a82a3dc46129cc19e37d3f0683, type: 2}
   lineRenderer: {fileID: 1696555920}
+  landingMarker: {fileID: 8790532848703552197, guid: 6bc6857495f1b423ca86e3ab65f703f7, type: 3}
+  keyboardNoteSelector: {fileID: 4321856868517958478}
   pointCount: 30
   timeStep: 0.1
 --- !u!120 &1696555920
@@ -909,6 +909,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3367423194021500706, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      propertyPath: noteHoldConfig
+      value: 
+      objectReference: {fileID: 11400000, guid: ad5b4f4e6c4b64e63a82416066863bfc, type: 2}
     - target: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
       propertyPath: m_Name
       value: PlayerTank
@@ -953,6 +957,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5605270919007890208, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      propertyPath: muzzlePoint
+      value: 
+      objectReference: {fileID: 4321856868517958476}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -12,4 +12,9 @@ public static class ProjectileTrajectoryUtility
 
         return new Vector2(velocityX, velocityY);
     }
+
+    public static float CalculateLaunchAngle(Vector2 velocity)
+    {
+        return Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg;
+    }
 }

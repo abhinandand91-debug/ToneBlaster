@@ -8,6 +8,6 @@ using System;
 public class NoteMapping
 {
     public string noteName;
-    public float angle;
+    //public float angle; // This is now calculated
     public float landingX;
 }

@@ -232,6 +232,8 @@ MonoBehaviour:
   inputSourceProvider: {fileID: 4974031668833857776}
   tankConfig: {fileID: 11400000, guid: 7e6e6b76e08124c04acbb19f28bd9edd, type: 2}
   keyboardNoteSelector: {fileID: 244379011396774735}
+  projectileConfig: {fileID: 11400000, guid: 1e61c6a82a3dc46129cc19e37d3f0683, type: 2}
+  muzzlePoint: {fileID: 1307475795018051352}
 --- !u!114 &3367423194021500706
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -251,7 +253,6 @@ MonoBehaviour:
   tankController: {fileID: 3371793211634489449}
   projectileConfig: {fileID: 11400000, guid: 1e61c6a82a3dc46129cc19e37d3f0683, type: 2}
   keyboardNoteSelector: {fileID: 244379011396774735}
-  noteHoldConfig: {fileID: 11400000, guid: ad5b4f4e6c4b64e63a82416066863bfc, type: 2}
 --- !u!114 &4855303398771852567
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -300,6 +301,8 @@ MonoBehaviour:
   inputSourceProvider: {fileID: 4974031668833857776}
   tankConfig: {fileID: 11400000, guid: 7e6e6b76e08124c04acbb19f28bd9edd, type: 2}
   keyboardNoteSelector: {fileID: 244379011396774735}
+  projectileConfig: {fileID: 11400000, guid: 1e61c6a82a3dc46129cc19e37d3f0683, type: 2}
+  muzzlePoint: {fileID: 0}
 --- !u!114 &244379011396774735
 MonoBehaviour:
   m_ObjectHideFlags: 0

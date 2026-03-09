@@ -7,6 +7,8 @@ public class TankController : MonoBehaviour
     [SerializeField] private TankInputProvider inputSourceProvider;
     [SerializeField] private TankConfig tankConfig;
     [SerializeField] private KeyboardNoteSelector keyboardNoteSelector;
+    [SerializeField] private ProjectileConfig projectileConfig;
+    [SerializeField] private Transform muzzlePoint;
 
     private ITankInputSource inputSource;
 
@@ -22,38 +24,28 @@ public class TankController : MonoBehaviour
             ApplySelectedNoteAngle();
             return;
         }
-
-        if (inputSource == null)
-        {
-            return;
-        }
-
-        HandleAim(inputSource.GetInputState());
+        
+        TankInputState inputState = inputSource.GetInputState();
+        HandleAim(inputState);
     }
 
     private void FixedUpdate()
     {
-        if (inputSource == null)
-        {
-            return;
-        }
-
-        HandleMovement(inputSource.GetInputState());
+        TankInputState inputState = inputSource.GetInputState();
+        HandleMovement(inputState);
     }
 
     private void HandleMovement(TankInputState inputState)
     {
-        rb.velocity = new Vector2(inputState.MoveAxis * tankConfig.moveSpeed, 0f);
+        float move = inputState.MoveAxis;
+
+        rb.velocity = new Vector2(move * tankConfig.moveSpeed, rb.velocity.y);
     }
 
     private void HandleAim(TankInputState inputState)
     {
         float input = inputState.AimAxis;
-
-        if (input == 0f)
-        {
-            return;
-        }
+        
 
         float z = gunPivot.localEulerAngles.z;
 
@@ -72,11 +64,16 @@ public class TankController : MonoBehaviour
     {
         NoteMapping selectedNote = keyboardNoteSelector.CurrentNote;
 
-        if (selectedNote == null)
-        {
-            return;
-        }
+        Vector2 startPosition = muzzlePoint.position;
 
-        gunPivot.localRotation = Quaternion.Euler(0f, 0f, selectedNote.angle);
+        Vector2 targetPosition = new Vector2(selectedNote.landingX, projectileConfig.targetGroundY);
+
+        float gravity = Mathf.Abs(Physics2D.gravity.y);
+
+        Vector2 launchVelocity = ProjectileTrajectoryUtility.CalculateLaunchVelocity(startPosition, targetPosition, gravity, projectileConfig.flightTime);
+
+        float launchAngle = ProjectileTrajectoryUtility.CalculateLaunchAngle(launchVelocity);
+
+        gunPivot.localRotation = Quaternion.Euler(0f, 0f, launchAngle);
     }
 }

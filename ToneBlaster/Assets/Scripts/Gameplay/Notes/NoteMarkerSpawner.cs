@@ -7,10 +7,7 @@ public class NoteMarkerSpawner : MonoBehaviour
 {
     [SerializeField] private NoteMapConfig noteMapConfig;
     [SerializeField] private GameObject noteMarkerPrefab;
-
-    [SerializeField] private float startX = -8f;
-    [SerializeField] private float spacing = 1.45f;
-    [SerializeField] private float groundY = -3.35f;
+    [SerializeField] private float groundY = -4.4f;
 
     private void Start()
     {
@@ -28,16 +25,17 @@ public class NoteMarkerSpawner : MonoBehaviour
             {
                 continue;
             }
+            
 
-            Vector3 position = new Vector3(startX + i * spacing, groundY, 0f);
+            Vector3 position = new Vector3(note.landingX, groundY, 0f);
 
             GameObject marker = Instantiate(noteMarkerPrefab, position, Quaternion.identity, transform);
 
-            TextMeshPro markerText = marker.GetComponent<TextMeshPro>();
+            TextMeshPro text = marker.GetComponent<TextMeshPro>();
 
-            if (markerText != null)
+            if (text != null)
             {
-                markerText.text = note.noteName;
+                text.text = note.noteName;
             }
         }
     }

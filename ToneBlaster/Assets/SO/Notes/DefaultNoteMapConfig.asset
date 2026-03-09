@@ -14,38 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   notes:
   - noteName: B2
-    angle: 20
-    landingX: -5
-  - noteName: C3
-    angle: 25
-    landingX: -4
-  - noteName: C#3
-    angle: 30
-    landingX: -3
-  - noteName: D3
-    angle: 35
-    landingX: -2
-  - noteName: D#3
-    angle: 40
     landingX: -1
+  - noteName: C3
+    landingX: 0.35
+  - noteName: C#3
+    landingX: 1.7
+  - noteName: D3
+    landingX: 3.05
+  - noteName: D#3
+    landingX: 4.4
   - noteName: E3
-    angle: 45
-    landingX: 0
+    landingX: 5.75
   - noteName: F3
-    angle: 50
-    landingX: 1
+    landingX: 7.1
   - noteName: F#3
-    angle: 55
-    landingX: 2
+    landingX: 8.45
   - noteName: G3
-    angle: 60
-    landingX: 3
+    landingX: 9.8
   - noteName: G#3
-    angle: 65
-    landingX: 4
+    landingX: 11.15
   - noteName: A3
-    angle: 70
-    landingX: 5
+    landingX: 12.5
   - noteName: A#3
-    angle: 75
-    landingX: 6
+    landingX: 13.85
