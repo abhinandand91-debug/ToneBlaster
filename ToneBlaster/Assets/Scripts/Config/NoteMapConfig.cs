@@ -16,4 +16,17 @@ public class NoteMapConfig : ScriptableObject
 
         return notes[index];
     }
+    
+    public int NoteCount
+    {
+        get
+        {
+            if (notes == null)
+            {
+                return 0;
+            }
+
+            return notes.Count;
+        }
+    }
 }

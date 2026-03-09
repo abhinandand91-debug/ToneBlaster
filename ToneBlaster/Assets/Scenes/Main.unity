@@ -326,6 +326,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 280306227}
   m_CullTransparentMesh: 1
+--- !u!1 &899782745
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 899782747}
+  - component: {fileID: 899782746}
+  m_Layer: 0
+  m_Name: NoteMarkers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &899782746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899782745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e10885447d5d49528db6c8126fa01ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  noteMapConfig: {fileID: 11400000, guid: e97472bd46f0d47c9ac2d04249159803, type: 2}
+  noteMarkerPrefab: {fileID: 6188866179421483093, guid: 6bc6857495f1b423ca86e3ab65f703f7, type: 3}
+  startX: -8
+  spacing: 1.45
+  groundY: -4.4
+--- !u!4 &899782747
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899782745}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1139455423
 GameObject:
   m_ObjectHideFlags: 0
@@ -566,7 +615,7 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 1}
+      key0: {r: 1, g: 0.9625719, b: 0.3254717, a: 1}
       key1: {r: 1, g: 1, b: 1, a: 1}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
@@ -591,7 +640,7 @@ LineRenderer:
       atime6: 0
       atime7: 0
       m_Mode: 0
-      m_ColorSpace: -1
+      m_ColorSpace: 0
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     numCornerVertices: 0
@@ -744,7 +793,7 @@ Transform:
   m_GameObject: {fileID: 1984329100}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -5.08, z: 0}
+  m_LocalPosition: {x: 0, y: -5, z: 0}
   m_LocalScale: {x: 4, y: 0.15, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -866,11 +915,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4829288895722001801, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.59
+      value: -6.5
       objectReference: {fileID: 0}
     - target: {fileID: 4829288895722001801, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.72
+      value: -3.88
       objectReference: {fileID: 0}
     - target: {fileID: 4829288895722001801, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -941,3 +990,4 @@ SceneRoots:
   - {fileID: 1984618085}
   - {fileID: 117278421}
   - {fileID: 1277336729}
+  - {fileID: 899782747}
