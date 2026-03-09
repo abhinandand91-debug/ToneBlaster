@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46101c3918f6c4e218f1c2cf03601b47, type: 3}
+  m_Name: DefaultNoteMapConfig
+  m_EditorClassIdentifier: 
+  notes:
+  - noteName: B2
+    angle: 20
+    landingX: -5
+  - noteName: C3
+    angle: 25
+    landingX: -4
+  - noteName: C#3
+    angle: 30
+    landingX: -3
+  - noteName: D3
+    angle: 35
+    landingX: -2
+  - noteName: D#3
+    angle: 40
+    landingX: -1
+  - noteName: E3
+    angle: 45
+    landingX: 0
+  - noteName: F3
+    angle: 50
+    landingX: 1
+  - noteName: F#3
+    angle: 55
+    landingX: 2
+  - noteName: G3
+    angle: 60
+    landingX: 3
+  - noteName: G#3
+    angle: 65
+    landingX: 4
+  - noteName: A3
+    angle: 70
+    landingX: 5
+  - noteName: A#3
+    angle: 75
+    landingX: 6

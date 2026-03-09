@@ -6,6 +6,7 @@ public class TankController : MonoBehaviour
     [SerializeField] private Transform gunPivot;
     [SerializeField] private MonoBehaviour inputSourceBehaviour;
     [SerializeField] private TankConfig tankConfig;
+    [SerializeField] private KeyboardNoteSelector keyboardNoteSelector;
 
     private ITankInputSource inputSource;
 
@@ -16,6 +17,12 @@ public class TankController : MonoBehaviour
 
     private void Update()
     {
+        if (keyboardNoteSelector != null && keyboardNoteSelector.HasSelectedNote)
+        {
+            ApplySelectedNoteAngle();
+            return;
+        }
+
         if (inputSource == null)
         {
             return;
@@ -59,5 +66,17 @@ public class TankController : MonoBehaviour
         z = Mathf.Clamp(z, tankConfig.minAngle, tankConfig.maxAngle);
 
         gunPivot.localRotation = Quaternion.Euler(0f, 0f, z);
+    }
+
+    private void ApplySelectedNoteAngle()
+    {
+        NoteMapping selectedNote = keyboardNoteSelector.CurrentNote;
+
+        if (selectedNote == null)
+        {
+            return;
+        }
+
+        gunPivot.localRotation = Quaternion.Euler(0f, 0f, selectedNote.angle);
     }
 }
