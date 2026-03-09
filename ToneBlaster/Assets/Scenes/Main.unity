@@ -122,11 +122,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &678838972 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
-  m_PrefabInstance: {fileID: 4321856868517958475}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1139455423
 GameObject:
   m_ObjectHideFlags: 0
@@ -357,10 +352,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3371793211634489449, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
-      propertyPath: keyboardNoteSelector
+    - target: {fileID: 3367423194021500706, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      propertyPath: inputSourceProvider
       value: 
-      objectReference: {fileID: 4321856868517958484}
+      objectReference: {fileID: 4321856868517958483}
     - target: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
       propertyPath: m_Name
       value: PlayerTank
@@ -408,24 +403,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4321856868517958484}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
---- !u!114 &4321856868517958484
+--- !u!114 &4321856868517958483 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 4974031668833857776, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+  m_PrefabInstance: {fileID: 4321856868517958475}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 678838972}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 738471cbeb1294b7999ef7a7c55c2057, type: 3}
+  m_Script: {fileID: 11500000, guid: fc581ac237e9d4d13be5868083b8fe90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  noteMapConfig: {fileID: 11400000, guid: e97472bd46f0d47c9ac2d04249159803, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

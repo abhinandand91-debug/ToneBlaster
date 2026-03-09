@@ -247,7 +247,7 @@ MonoBehaviour:
   gunPivot: {fileID: 903024471332725306}
   muzzlePoint: {fileID: 1307475795018051352}
   projectilePrefab: {fileID: 5108980898177372958, guid: 730c4c0de67524344a8a701a9284ac26, type: 3}
-  inputSourceBehaviour: {fileID: 3371793211634489449}
+  inputSourceBehaviour: {fileID: 4974031668833857776}
   tankController: {fileID: 3371793211634489449}
   projectileConfig: {fileID: 11400000, guid: 1e61c6a82a3dc46129cc19e37d3f0683, type: 2}
 --- !u!114 &4855303398771852567
@@ -297,7 +297,7 @@ MonoBehaviour:
   gunPivot: {fileID: 903024471332725306}
   inputSourceBehaviour: {fileID: 3371793211634489449}
   tankConfig: {fileID: 11400000, guid: 7e6e6b76e08124c04acbb19f28bd9edd, type: 2}
-  keyboardNoteSelector: {fileID: 0}
+  keyboardNoteSelector: {fileID: 244379011396774735}
 --- !u!114 &244379011396774735
 MonoBehaviour:
   m_ObjectHideFlags: 0

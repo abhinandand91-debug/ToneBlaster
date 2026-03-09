@@ -5,7 +5,7 @@ public class ProjectileLauncher : MonoBehaviour
     [SerializeField] private Transform gunPivot;
     [SerializeField] private Transform muzzlePoint;
     [SerializeField] private Rigidbody2D projectilePrefab;
-    [SerializeField] private MonoBehaviour inputSourceBehaviour;
+    [SerializeField] private TankInputProvider inputSourceProvider;
     [SerializeField] private TankController tankController;
     [SerializeField] private ProjectileConfig projectileConfig;
 
@@ -14,13 +14,14 @@ public class ProjectileLauncher : MonoBehaviour
 
     private void Awake()
     {
-        inputSource = inputSourceBehaviour as ITankInputSource;
+        inputSource = inputSourceProvider;
     }
 
     private void Update()
     {
         if (inputSource == null)
         {
+            Debug.Log("ProjectileLauncher: inputSource is null");
             return;
         }
 
@@ -28,6 +29,7 @@ public class ProjectileLauncher : MonoBehaviour
 
         if (inputState.FirePressed)
         {
+            Debug.Log("ProjectileLauncher: FirePressed detected");
             TryFire();
         }
     }
