@@ -9,7 +9,7 @@ public class ProjectileLauncher : MonoBehaviour
     [SerializeField] private TankController tankController;
     [SerializeField] private ProjectileConfig projectileConfig;
     [SerializeField] private KeyboardNoteSelector keyboardNoteSelector;
-
+    [SerializeField] private NoteHoldConfig noteHoldConfig;
 
     private ITankInputSource inputSource;
     private float lastShotTime = -999f;
@@ -21,9 +21,15 @@ public class ProjectileLauncher : MonoBehaviour
 
     private void Update()
     {
+        if (ShouldAutoFire())
+        {
+            TryFire();
+            keyboardNoteSelector.ClearSelectedNote();
+            return;
+        }
+
         if (inputSource == null)
         {
-            Debug.Log("ProjectileLauncher: inputSource is null");
             return;
         }
 
@@ -31,14 +37,42 @@ public class ProjectileLauncher : MonoBehaviour
 
         if (inputState.FirePressed)
         {
-            Debug.Log("ProjectileLauncher: FirePressed detected");
             TryFire();
         }
-        
+    }
+
+    private bool ShouldAutoFire()
+    {
+        if (keyboardNoteSelector == null)
+        {
+            return false;
+        }
+
+        if (noteHoldConfig == null)
+        {
+            return false;
+        }
+
+        if (keyboardNoteSelector.HasSelectedNote == false)
+        {
+            return false;
+        }
+
+        if (keyboardNoteSelector.CurrentHoldTime < noteHoldConfig.requiredHoldTime)
+        {
+            return false;
+        }
+
+        return true;
     }
 
     private void TryFire()
     {
+        if (projectileConfig == null)
+        {
+            return;
+        }
+
         if (Time.time < lastShotTime + projectileConfig.cooldown)
         {
             return;
@@ -50,42 +84,31 @@ public class ProjectileLauncher : MonoBehaviour
 
         projectileRb.velocity = (Vector2)gunPivot.right * projectileConfig.launchSpeed;
 
-        ApplyLaunchVelocity(projectileRb);
-
         Projectile projectile = projectileRb.GetComponent<Projectile>();
 
         if (projectile != null)
         {
             projectile.Initialize(tankController, projectileConfig);
         }
-        
+
+        LogSelectedNote();
     }
-    
-    private void ApplyLaunchVelocity(Rigidbody2D projectileRb)
+
+    private void LogSelectedNote()
     {
-        if (keyboardNoteSelector != null && keyboardNoteSelector.HasSelectedNote)
+        if (keyboardNoteSelector == null)
         {
-            NoteMapping selectedNote = keyboardNoteSelector.CurrentNote;
-
-            if (selectedNote != null)
-            {
-                Vector2 startPosition = muzzlePoint.position;
-                
-                Vector2 targetPosition = new Vector2(selectedNote.landingX, projectileConfig.targetGroundY);
-
-                float gravity = Mathf.Abs(Physics2D.gravity.y * projectileRb.gravityScale);
-
-                Vector2 velocity = ProjectileTrajectoryUtility.CalculateLaunchVelocity(startPosition, targetPosition, gravity, projectileConfig.flightTime);
-
-                projectileRb.velocity = velocity;
-
-                Debug.Log("Fired using note: " + selectedNote.noteName + " LandingX: " + selectedNote.landingX);
-                
-                return;
-            }
+            return;
         }
 
-        projectileRb.velocity = (Vector2)gunPivot.right * projectileConfig.launchSpeed;
+        NoteMapping note = keyboardNoteSelector.CurrentNote;
+
+        if (note == null)
+        {
+            return;
+        }
+
+        Debug.Log("Projectile fired using note: " + note.noteName + " | Hold Time: " + keyboardNoteSelector.CurrentHoldTime.ToString("F2")
+        );
     }
-    
 }

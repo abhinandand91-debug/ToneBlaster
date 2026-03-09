@@ -24,43 +24,113 @@ public class KeyboardNoteSelector : MonoBehaviour
         }
     }
 
-    private void Update()
+    public float CurrentHoldTime
     {
-        TrySelectNote(KeyCode.Alpha1, 0);
-        TrySelectNote(KeyCode.Alpha2, 1);
-        TrySelectNote(KeyCode.Alpha3, 2);
-        TrySelectNote(KeyCode.Alpha4, 3);
-        TrySelectNote(KeyCode.Alpha5, 4);
-        TrySelectNote(KeyCode.Alpha6, 5);
-        TrySelectNote(KeyCode.Alpha7, 6);
-        TrySelectNote(KeyCode.Alpha8, 7);
-        TrySelectNote(KeyCode.Alpha9, 8);
-        TrySelectNote(KeyCode.Alpha0, 9);
-        TrySelectNote(KeyCode.Minus, 10);
-        TrySelectNote(KeyCode.Equals, 11);
+        get
+        {
+            return currentHoldTime;
+        }
     }
 
-    private void TrySelectNote(KeyCode keyCode, int noteIndex)
+    private float currentHoldTime;
+
+    private void Update()
     {
-        if (Input.GetKeyDown(keyCode) == false)
+        NoteMapping heldNote = GetHeldNote();
+
+        if (heldNote == null)
         {
+            currentNote = null;
+            currentHoldTime = 0f;
             return;
         }
 
+        if (currentNote == heldNote)
+        {
+            currentHoldTime += Time.deltaTime;
+        }
+        else
+        {
+            currentNote = heldNote;
+            currentHoldTime = 0f;
+
+            Debug.Log("Selected Note: " + currentNote.noteName);
+        }
+    }
+
+    private NoteMapping GetHeldNote()
+    {
         if (noteMapConfig == null)
         {
-            return;
+            return null;
         }
 
-        NoteMapping selectedNote = noteMapConfig.GetNoteAtIndex(noteIndex);
-
-        if (selectedNote == null)
+        if (Input.GetKey(KeyCode.Alpha1))
         {
-            return;
+            return noteMapConfig.GetNoteAtIndex(0);
         }
 
-        currentNote = selectedNote;
+        if (Input.GetKey(KeyCode.Alpha2))
+        {
+            return noteMapConfig.GetNoteAtIndex(1);
+        }
 
-        Debug.Log("Selected Note: " + selectedNote.noteName);
+        if (Input.GetKey(KeyCode.Alpha3))
+        {
+            return noteMapConfig.GetNoteAtIndex(2);
+        }
+
+        if (Input.GetKey(KeyCode.Alpha4))
+        {
+            return noteMapConfig.GetNoteAtIndex(3);
+        }
+
+        if (Input.GetKey(KeyCode.Alpha5))
+        {
+            return noteMapConfig.GetNoteAtIndex(4);
+        }
+
+        if (Input.GetKey(KeyCode.Alpha6))
+        {
+            return noteMapConfig.GetNoteAtIndex(5);
+        }
+
+        if (Input.GetKey(KeyCode.Alpha7))
+        {
+            return noteMapConfig.GetNoteAtIndex(6);
+        }
+
+        if (Input.GetKey(KeyCode.Alpha8))
+        {
+            return noteMapConfig.GetNoteAtIndex(7);
+        }
+
+        if (Input.GetKey(KeyCode.Alpha9))
+        {
+            return noteMapConfig.GetNoteAtIndex(8);
+        }
+
+        if (Input.GetKey(KeyCode.Alpha0))
+        {
+            return noteMapConfig.GetNoteAtIndex(9);
+        }
+
+        if (Input.GetKey(KeyCode.Minus))
+        {
+            return noteMapConfig.GetNoteAtIndex(10);
+        }
+
+        if (Input.GetKey(KeyCode.Equals))
+        {
+            return noteMapConfig.GetNoteAtIndex(11);
+        }
+
+        return null;
+    }
+
+    public void ClearSelectedNote()
+    {
+        currentNote = null;
+        currentHoldTime = 0f;
     }
 }
