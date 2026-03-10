@@ -1,4 +1,5 @@
 public enum TankInputMode
 {
-    Keyboard
+    Keyboard,
+    Voice
 }

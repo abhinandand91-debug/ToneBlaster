@@ -9,11 +9,6 @@ public class NoteMapConfig : ScriptableObject
 
     public NoteMapping GetNoteAtIndex(int index)
     {
-        if (index < 0 || index >= notes.Count)
-        {
-            return null;
-        }
-
         return notes[index];
     }
     
@@ -21,12 +16,19 @@ public class NoteMapConfig : ScriptableObject
     {
         get
         {
-            if (notes == null)
-            {
-                return 0;
-            }
-
             return notes.Count;
         }
+    }
+    
+    public NoteMapping GetNoteByName(string noteName)
+    {
+        for (int i = 0; i < notes.Count; i++)
+        {
+            if (notes[i].noteName == noteName)
+            {
+                return notes[i];
+            }
+        }
+        return null;
     }
 }

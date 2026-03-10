@@ -1,13 +1,16 @@
 using UnityEngine;
+using System;
 
 public class Projectile : MonoBehaviour
 {
-    private TankController targetTank;
+    private TankController ownerTank;
     private ProjectileConfig projectileConfig;
+
+    public event Action Destroyed;
 
     public void Initialize(TankController tank, ProjectileConfig config)
     {
-        targetTank = tank;
+        ownerTank = tank;
         projectileConfig = config;
     }
 
@@ -19,24 +22,20 @@ public class Projectile : MonoBehaviour
 
             ApplyKnockback(impactPoint);
 
+            if (Destroyed != null)
+            {
+                Destroyed.Invoke();
+            }
+
             Destroy(gameObject);
         }
     }
 
     private void ApplyKnockback(Vector2 impactPoint)
     {
-        if (targetTank == null || projectileConfig == null)
-        {
-            return;
-        }
-
-        Rigidbody2D tankRb = targetTank.GetComponent<Rigidbody2D>();
-
-        if (tankRb == null)
-        {
-            return;
-        }
-
+        
+        Rigidbody2D tankRb = ownerTank.GetComponent<Rigidbody2D>();
+        
         float distance = Vector2.Distance(tankRb.position, impactPoint);
 
         if (distance > projectileConfig.impactRadius)
@@ -45,7 +44,9 @@ public class Projectile : MonoBehaviour
         }
 
         float strength = 1f - (distance / projectileConfig.impactRadius);
+
         float force = strength * projectileConfig.maxKnockback;
+
         float direction = Mathf.Sign(tankRb.position.x - impactPoint.x);
 
         tankRb.AddForce(new Vector2(direction * force, 0f), ForceMode2D.Impulse);

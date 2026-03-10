@@ -6,20 +6,50 @@ public class PitchDetector : MonoBehaviour
 {
     [SerializeField] private MicInputReader micInputReader;
     [SerializeField] private float minAmplitude = 0.01f;
+    [SerializeField] private float minFrequency = 80f;
+    [SerializeField] private float maxFrequency = 400f;
+    [SerializeField] private float smoothingSpeed = 10f;
 
     private float currentFrequency;
+    private float smoothedFrequency;
 
     public float CurrentFrequency
     {
         get
         {
-            return currentFrequency;
+            return smoothedFrequency;
         }
     }
 
     private void Update()
     {
-        currentFrequency = DetectFrequency(samples, micInputReader.SampleRate);
+        if (micInputReader.TryGetLatestSamples(out float[] samples) == false)
+        {
+            return;
+        }
+
+        float detectedFrequency = DetectFrequency(samples, micInputReader.SampleRate);
+
+        if (detectedFrequency <= 0f)
+        {
+            smoothedFrequency = 0f;
+            return;
+        }
+
+        if (smoothedFrequency <= 0f)
+        {
+            smoothedFrequency = detectedFrequency;
+        }
+        else
+        {
+            smoothedFrequency = Mathf.Lerp(
+                smoothedFrequency,
+                detectedFrequency,
+                Time.deltaTime * smoothingSpeed
+            );
+        }
+
+        currentFrequency = detectedFrequency;
     }
 
     private float DetectFrequency(float[] samples, int sampleRate)
@@ -31,28 +61,39 @@ public class PitchDetector : MonoBehaviour
             return 0f;
         }
 
-        int zeroCrossings = 0;
+        int minLag = Mathf.FloorToInt(sampleRate / maxFrequency);
+        int maxLag = Mathf.CeilToInt(sampleRate / minFrequency);
 
-        for (int i = 1; i < samples.Length; i++)
+        if (maxLag >= samples.Length)
         {
-            bool crossedUp = samples[i - 1] <= 0f && samples[i] > 0f;
-            bool crossedDown = samples[i - 1] >= 0f && samples[i] < 0f;
+            maxLag = samples.Length - 1;
+        }
 
-            if (crossedUp || crossedDown)
+        float bestCorrelation = 0f;
+        int bestLag = -1;
+
+        for (int lag = minLag; lag <= maxLag; lag++)
+        {
+            float correlation = 0f;
+
+            for (int i = 0; i < samples.Length - lag; i++)
             {
-                zeroCrossings++;
+                correlation += samples[i] * samples[i + lag];
+            }
+
+            if (correlation > bestCorrelation)
+            {
+                bestCorrelation = correlation;
+                bestLag = lag;
             }
         }
 
-        float duration = (float)samples.Length / sampleRate;
-
-        if (duration <= 0f)
+        if (bestLag <= 0)
         {
             return 0f;
         }
 
-        float cycles = zeroCrossings * 0.5f;
-        return cycles / duration;
+        return (float)sampleRate / bestLag;
     }
 
     private float CalculateAverageAmplitude(float[] samples)
