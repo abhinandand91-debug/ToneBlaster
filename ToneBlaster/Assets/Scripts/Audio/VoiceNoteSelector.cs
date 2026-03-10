@@ -2,11 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+
 public class VoiceNoteSelector : MonoBehaviour
 {
     [SerializeField] private VoiceNoteMapper voiceNoteMapper;
     [SerializeField] private NoteMapConfig noteMapConfig;
     [SerializeField] private float noteConfirmTime = 0.15f;
+
+    [SerializeField] private TurnManager turnManager;
+    [SerializeField] private PlayerId playerId;
 
     public bool HasSelectedNote
     {
@@ -31,6 +35,12 @@ public class VoiceNoteSelector : MonoBehaviour
 
     private void Update()
     {
+        if (IsTurnBlocked())
+        {
+            ResetState();
+            return;
+        }
+
         if (voiceNoteMapper == null || noteMapConfig == null)
         {
             ResetState();
@@ -83,13 +93,18 @@ public class VoiceNoteSelector : MonoBehaviour
             currentNote = detectedNote;
             currentHoldTime = 0f;
 
-            Debug.Log("Voice Note Selected: " + currentNote.noteName);
+            Debug.Log(playerId + " Voice Note Selected: " + currentNote.noteName);
         }
     }
 
     public void ClearSelectedNote()
     {
         ResetState();
+    }
+
+    private bool IsTurnBlocked()
+    {
+        return turnManager.IsPlayersTurn(playerId) == false;
     }
 
     private void ResetState()

@@ -14,6 +14,9 @@ public class ProjectileLauncher : MonoBehaviour
 
     [SerializeField] private VoiceNoteSelector voiceNoteSelector;
 
+    [SerializeField] private TurnManager turnManager;
+    [SerializeField] private PlayerId playerId;
+
     private ITankInputSource inputSource;
 
     private float lastShotTime = -999f;
@@ -31,10 +34,9 @@ public class ProjectileLauncher : MonoBehaviour
 
     private void Update()
     {
-        if (shotActive)
-        {
-            return;
-        }
+        if (IsTurnBlocked()) return;
+
+        if (shotActive) return;
 
         if (ShouldAutoFire())
         {
@@ -42,63 +44,38 @@ public class ProjectileLauncher : MonoBehaviour
             voiceNoteSelector.ClearSelectedNote();
             return;
         }
+
+        if (inputSource == null) return;
+
+        TankInputState inputState = inputSource.GetInputState();
+
+        if (inputState.FirePressed) TryFire();
+    }
+
+    private bool IsTurnBlocked()
+    {
+        if (turnManager == null) return false;
+        return turnManager.IsPlayersTurn(playerId) == false;
     }
 
     private bool ShouldAutoFire()
     {
-        if (voiceNoteSelector == null)
-        {
-            return false;
-        }
+        if (voiceNoteSelector == null) return false;
+        if (noteHoldConfig == null) return false;
+        if (voiceNoteSelector.HasSelectedNote == false) return false;
 
-        if (noteHoldConfig == null)
-        {
-            return false;
-        }
-
-        if (voiceNoteSelector.HasSelectedNote == false)
-        {
-            return false;
-        }
-
-        if (voiceNoteSelector.CurrentHoldTime < noteHoldConfig.requiredHoldTime)
-        {
-            return false;
-        }
-
-        return true;
+        return voiceNoteSelector.CurrentHoldTime >= noteHoldConfig.requiredHoldTime;
     }
 
     private void TryFire()
     {
-        if (projectileConfig == null)
-        {
-            return;
-        }
-
-        if (projectilePrefab == null)
-        {
-            return;
-        }
-
-        if (muzzlePoint == null)
-        {
-            return;
-        }
-
-        if (Time.time < lastShotTime + projectileConfig.cooldown)
-        {
-            return;
-        }
+        if (projectileConfig == null || projectilePrefab == null || muzzlePoint == null) return;
+        if (Time.time < lastShotTime + projectileConfig.cooldown) return;
 
         lastShotTime = Time.time;
         shotActive = true;
 
-        Rigidbody2D projectileRb = Instantiate(
-            projectilePrefab,
-            muzzlePoint.position,
-            Quaternion.identity
-        );
+        Rigidbody2D projectileRb = Instantiate(projectilePrefab, muzzlePoint.position, Quaternion.identity);
 
         ApplyLaunchVelocity(projectileRb);
 
@@ -114,33 +91,26 @@ public class ProjectileLauncher : MonoBehaviour
     private void HandleProjectileDestroyed()
     {
         shotActive = false;
+
+        if (turnManager != null) turnManager.EndTurn();
     }
 
     private void ApplyLaunchVelocity(Rigidbody2D projectileRb)
     {
         if (voiceNoteSelector != null && voiceNoteSelector.HasSelectedNote)
         {
-            NoteMapping selectedNote = voiceNoteSelector.CurrentNote;
+            NoteMapping note = voiceNoteSelector.CurrentNote;
 
-            if (selectedNote != null)
+            if (note != null)
             {
                 Vector2 startPosition = muzzlePoint.position;
-
-                Vector2 targetPosition = new Vector2(
-                    selectedNote.landingX,
-                    projectileConfig.targetGroundY
-                );
+                Vector2 targetPosition = new Vector2(note.landingX, projectileConfig.targetGroundY);
 
                 float gravity = Mathf.Abs(Physics2D.gravity.y);
 
-                Vector2 launchVelocity = ProjectileTrajectoryUtility.CalculateLaunchVelocity(
-                    startPosition,
-                    targetPosition,
-                    gravity,
-                    projectileConfig.flightTime
-                );
+                Vector2 velocity = ProjectileTrajectoryUtility.CalculateLaunchVelocity(startPosition, targetPosition, gravity, projectileConfig.flightTime);
 
-                projectileRb.velocity = launchVelocity;
+                projectileRb.velocity = velocity;
                 return;
             }
         }
