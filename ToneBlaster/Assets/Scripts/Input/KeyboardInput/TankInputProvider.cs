@@ -15,22 +15,17 @@ public class TankInputProvider : MonoBehaviour, ITankInputSource
         {
             return new TankInputState();
         }
-
         return activeInputSource.GetInputState();
     }
 
     private ITankInputSource GetActiveInputSource()
     {
-        if (inputSelectionConfig == null)
-        {
-            return keyboardTankInput;
-        }
-
+        
         if (inputSelectionConfig.InputMode == TankInputMode.Keyboard)
         {
             return keyboardTankInput;
         }
 
-        return null;
+        return keyboardTankInput;
     }
 }

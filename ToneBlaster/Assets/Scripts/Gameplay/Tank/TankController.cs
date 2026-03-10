@@ -6,7 +6,7 @@ public class TankController : MonoBehaviour
     [SerializeField] private Transform gunPivot;
     [SerializeField] private TankInputProvider inputSourceProvider;
     [SerializeField] private TankConfig tankConfig;
-    [SerializeField] private KeyboardNoteSelector keyboardNoteSelector;
+    [SerializeField] private VoiceNoteSelector voiceNoteSelector;
     [SerializeField] private ProjectileConfig projectileConfig;
     [SerializeField] private Transform muzzlePoint;
 
@@ -19,7 +19,7 @@ public class TankController : MonoBehaviour
 
     private void Update()
     {
-        if (keyboardNoteSelector != null && keyboardNoteSelector.HasSelectedNote)
+        if (voiceNoteSelector != null && voiceNoteSelector.HasSelectedNote)
         {
             ApplySelectedNoteAngle();
             return;
@@ -62,8 +62,8 @@ public class TankController : MonoBehaviour
 
     private void ApplySelectedNoteAngle()
     {
-        NoteMapping selectedNote = keyboardNoteSelector.CurrentNote;
-
+        NoteMapping selectedNote = voiceNoteSelector.CurrentNote;
+        
         Vector2 startPosition = muzzlePoint.position;
 
         Vector2 targetPosition = new Vector2(selectedNote.landingX, projectileConfig.targetGroundY);

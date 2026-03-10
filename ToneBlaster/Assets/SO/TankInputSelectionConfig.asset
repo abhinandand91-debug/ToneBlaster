@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e3f732e2ba9b433f955c885f0feeed9, type: 3}
   m_Name: TankInputSelectionConfig
   m_EditorClassIdentifier: 
-  InputMode: 0
+  InputMode: 1
