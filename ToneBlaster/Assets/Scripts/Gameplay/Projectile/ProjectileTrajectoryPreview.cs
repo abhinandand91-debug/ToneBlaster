@@ -74,11 +74,6 @@ public class ProjectileTrajectoryPreview : MonoBehaviour
         {
             lineRenderer.positionCount = 0;
         }
-
-        if (landingMarker != null)
-        {
-            landingMarker.gameObject.SetActive(false);
-        }
     }
 
     private void DrawTrajectory()

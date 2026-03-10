@@ -86,7 +86,6 @@ public class MicInputReader : MonoBehaviour
 
     private void StopMicrophone()
     {
-
         if (Microphone.IsRecording(microphoneDevice))
         {
             Microphone.End(microphoneDevice);
