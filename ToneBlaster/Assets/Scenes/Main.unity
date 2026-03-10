@@ -570,6 +570,7 @@ GameObject:
   - component: {fileID: 1588114113}
   - component: {fileID: 1588114112}
   - component: {fileID: 1588114111}
+  - component: {fileID: 1588114115}
   m_Layer: 0
   m_Name: MicSystem
   m_TagString: Untagged
@@ -590,6 +591,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pitchDetector: {fileID: 1588114112}
+  noteMapConfig: {fileID: 11400000, guid: e97472bd46f0d47c9ac2d04249159803, type: 2}
 --- !u!114 &1588114112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -604,6 +606,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   micInputReader: {fileID: 1588114113}
   minAmplitude: 0.01
+  minFrequency: 100
+  maxFrequency: 260
+  smoothingSpeed: 12
 --- !u!114 &1588114113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -634,6 +639,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1588114115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588114110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c9ca764ec24c403c9b4f46ecaf619d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  voiceNoteMapper: {fileID: 1588114111}
+  noteMapConfig: {fileID: 11400000, guid: e97472bd46f0d47c9ac2d04249159803, type: 2}
+  noteConfirmTime: 0.5
 --- !u!1 &1696555918
 GameObject:
   m_ObjectHideFlags: 0
@@ -669,7 +689,9 @@ MonoBehaviour:
   projectileConfig: {fileID: 11400000, guid: 1e61c6a82a3dc46129cc19e37d3f0683, type: 2}
   lineRenderer: {fileID: 1696555920}
   landingMarker: {fileID: 8790532848703552197, guid: 6bc6857495f1b423ca86e3ab65f703f7, type: 3}
-  keyboardNoteSelector: {fileID: 4321856868517958478}
+  voiceNoteSelector: {fileID: 1588114115}
+  inputSourceProvider: {fileID: 4321856868517958481}
+  projectileLauncher: {fileID: 4321856868517958483}
   pointCount: 30
   timeStep: 0.1
 --- !u!120 &1696555920
@@ -791,6 +813,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1747415300
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1747415301}
+  m_Layer: 0
+  m_Name: -------------------------
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1747415301
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747415300}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1872215896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1872215897}
+  m_Layer: 0
+  m_Name: -------------------------
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1872215897
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872215896}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1929284460
 GameObject:
   m_ObjectHideFlags: 0
@@ -825,7 +909,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -860, y: -515}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1929284462
@@ -1169,9 +1253,13 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3367423194021500706, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
-      propertyPath: noteHoldConfig
+      propertyPath: voiceNoteSelector
       value: 
-      objectReference: {fileID: 11400000, guid: ad5b4f4e6c4b64e63a82416066863bfc, type: 2}
+      objectReference: {fileID: 1588114115}
+    - target: {fileID: 3371793211634489449, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      propertyPath: voiceNoteSelector
+      value: 
+      objectReference: {fileID: 1588114115}
     - target: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
       propertyPath: m_Name
       value: PlayerTank
@@ -1217,9 +1305,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5605270919007890208, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
-      propertyPath: muzzlePoint
+      propertyPath: voiceNoteSelector
       value: 
-      objectReference: {fileID: 4321856868517958476}
+      objectReference: {fileID: 1588114115}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1246,6 +1334,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 738471cbeb1294b7999ef7a7c55c2057, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4321856868517958481 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4974031668833857776, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+  m_PrefabInstance: {fileID: 4321856868517958475}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc581ac237e9d4d13be5868083b8fe90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4321856868517958483 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3367423194021500706, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+  m_PrefabInstance: {fileID: 4321856868517958475}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7c4166c8a5b84b95abd8e6979f49a12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1254,8 +1364,10 @@ SceneRoots:
   - {fileID: 1984329104}
   - {fileID: 4321856868517958475}
   - {fileID: 1696555921}
+  - {fileID: 1747415301}
   - {fileID: 1984618085}
   - {fileID: 117278421}
+  - {fileID: 1872215897}
   - {fileID: 1277336729}
   - {fileID: 899782747}
   - {fileID: 1588114114}
