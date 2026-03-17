@@ -377,6 +377,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 280306227}
   m_CullTransparentMesh: 1
+--- !u!1 &435937921
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 435937922}
+  - component: {fileID: 435937923}
+  m_Layer: 0
+  m_Name: ExplosionDamageSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &435937922
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435937921}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &435937923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435937921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3abfc0dfbcc8466389bd8b7cecd639e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damageProfile: {fileID: 11400000, guid: 93a0370b610a04986aed8bbb0e1731dd, type: 2}
+  tankDamageReceivers:
+  - {fileID: 4321856868517958489}
+  - {fileID: 1958006646}
 --- !u!4 &727278074 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 903024471332725306, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
@@ -739,7 +787,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1872215897}
   m_Layer: 0
-  m_Name: -------------------------
+  m_Name: ----------Scripts---------
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1010,6 +1058,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1958006645}
+    - targetCorrespondingSourceObject: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1958006647}
+    - targetCorrespondingSourceObject: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1958006646}
   m_SourcePrefab: {fileID: 100100000, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
 --- !u!1 &1958006635 stripped
 GameObject:
@@ -1053,6 +1107,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7c4166c8a5b84b95abd8e6979f49a12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1958006641 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3371793211634489449, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+  m_PrefabInstance: {fileID: 1958006634}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1958006635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a957a56a8b964d58b28ae09898c1f3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &1958006644
@@ -1183,6 +1248,33 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &1958006646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1958006635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eebd807475cae476a9d33d4dc599cee9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tankController: {fileID: 1958006641}
+  health: {fileID: 1958006647}
+--- !u!114 &1958006647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1958006635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d6e5790862d040db843069ae371363b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 100
 --- !u!1 &1984329100
 GameObject:
   m_ObjectHideFlags: 0
@@ -1506,6 +1598,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4321856868517958488}
+    - targetCorrespondingSourceObject: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4321856868517958490}
+    - targetCorrespondingSourceObject: {fileID: 3390411770024248615, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4321856868517958489}
   m_SourcePrefab: {fileID: 100100000, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
 --- !u!4 &4321856868517958476 stripped
 Transform:
@@ -1548,6 +1646,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b7c4166c8a5b84b95abd8e6979f49a12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4321856868517958484 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3371793211634489449, guid: 84279777c8eab4a6aa1233d6ce91286b, type: 3}
+  m_PrefabInstance: {fileID: 4321856868517958475}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 128387235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a957a56a8b964d58b28ae09898c1f3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &4321856868517958486
@@ -1695,6 +1804,33 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &4321856868517958489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 128387235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eebd807475cae476a9d33d4dc599cee9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tankController: {fileID: 4321856868517958484}
+  health: {fileID: 4321856868517958490}
+--- !u!114 &4321856868517958490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 128387235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d6e5790862d040db843069ae371363b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 100
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1712,3 +1848,4 @@ SceneRoots:
   - {fileID: 1588114114}
   - {fileID: 126026061}
   - {fileID: 790473103}
+  - {fileID: 435937922}
