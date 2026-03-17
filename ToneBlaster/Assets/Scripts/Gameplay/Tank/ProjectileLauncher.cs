@@ -13,12 +13,10 @@ public class ProjectileLauncher : MonoBehaviour
     [SerializeField] private NoteHoldConfig noteHoldConfig;
 
     [SerializeField] private VoiceNoteSelector voiceNoteSelector;
-
     [SerializeField] private TurnManager turnManager;
     [SerializeField] private PlayerId playerId;
 
     private ITankInputSource inputSource;
-
     private float lastShotTime = -999f;
     private bool shotActive;
 
@@ -34,9 +32,15 @@ public class ProjectileLauncher : MonoBehaviour
 
     private void Update()
     {
-        if (IsTurnBlocked()) return;
+        if (IsTurnBlocked())
+        {
+            return;
+        }
 
-        if (shotActive) return;
+        if (shotActive)
+        {
+            return;
+        }
 
         if (ShouldAutoFire())
         {
@@ -45,32 +49,65 @@ public class ProjectileLauncher : MonoBehaviour
             return;
         }
 
-        if (inputSource == null) return;
+        if (inputSource == null)
+        {
+            return;
+        }
 
         TankInputState inputState = inputSource.GetInputState();
 
-        if (inputState.FirePressed) TryFire();
+        if (inputState.FirePressed)
+        {
+            TryFire();
+        }
     }
 
     private bool IsTurnBlocked()
     {
-        if (turnManager == null) return false;
+        if (turnManager == null)
+        {
+            return false;
+        }
+
         return turnManager.IsPlayersTurn(playerId) == false;
     }
 
     private bool ShouldAutoFire()
     {
-        if (voiceNoteSelector == null) return false;
-        if (noteHoldConfig == null) return false;
-        if (voiceNoteSelector.HasSelectedNote == false) return false;
+        if (voiceNoteSelector == null)
+        {
+            return false;
+        }
 
-        return voiceNoteSelector.CurrentHoldTime >= noteHoldConfig.requiredHoldTime;
+        if (noteHoldConfig == null)
+        {
+            return false;
+        }
+
+        if (voiceNoteSelector.HasSelectedNote == false)
+        {
+            return false;
+        }
+
+        if (voiceNoteSelector.CurrentHoldTime < noteHoldConfig.requiredHoldTime)
+        {
+            return false;
+        }
+
+        return true;
     }
 
     private void TryFire()
     {
-        if (projectileConfig == null || projectilePrefab == null || muzzlePoint == null) return;
-        if (Time.time < lastShotTime + projectileConfig.cooldown) return;
+        if (projectileConfig == null || projectilePrefab == null || muzzlePoint == null)
+        {
+            return;
+        }
+
+        if (Time.time < lastShotTime + projectileConfig.cooldown)
+        {
+            return;
+        }
 
         lastShotTime = Time.time;
         shotActive = true;
@@ -92,29 +129,32 @@ public class ProjectileLauncher : MonoBehaviour
     {
         shotActive = false;
 
-        if (turnManager != null) turnManager.EndTurn();
+        if (turnManager != null)
+        {
+            turnManager.EndTurn();
+        }
     }
 
     private void ApplyLaunchVelocity(Rigidbody2D projectileRb)
     {
         if (voiceNoteSelector != null && voiceNoteSelector.HasSelectedNote)
         {
-            NoteMapping note = voiceNoteSelector.CurrentNote;
+            NoteMapping selectedNote = voiceNoteSelector.CurrentNote;
 
-            if (note != null)
+            if (selectedNote != null)
             {
+                float direction = tankController.TankConfig.shootDirection;
                 Vector2 startPosition = muzzlePoint.position;
-                Vector2 targetPosition = new Vector2(note.landingX, projectileConfig.targetGroundY);
-
+                Vector2 targetPosition = new Vector2(tankController.transform.position.x + selectedNote.landingX * direction, projectileConfig.targetGroundY);
                 float gravity = Mathf.Abs(Physics2D.gravity.y);
 
                 Vector2 velocity = ProjectileTrajectoryUtility.CalculateLaunchVelocity(startPosition, targetPosition, gravity, projectileConfig.flightTime);
-
                 projectileRb.velocity = velocity;
                 return;
             }
         }
 
-        projectileRb.velocity = (Vector2)gunPivot.right * projectileConfig.launchSpeed;
+        Vector2 fallbackDirection = (Vector2)gunPivot.right * tankController.TankConfig.shootDirection;
+        projectileRb.velocity = fallbackDirection * projectileConfig.launchSpeed;
     }
 }

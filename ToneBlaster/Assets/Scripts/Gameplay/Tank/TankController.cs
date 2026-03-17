@@ -6,15 +6,18 @@ public class TankController : MonoBehaviour
     [SerializeField] private Transform gunPivot;
     [SerializeField] private TankInputProvider inputSourceProvider;
     [SerializeField] private TankConfig tankConfig;
-
     [SerializeField] private VoiceNoteSelector voiceNoteSelector;
     [SerializeField] private ProjectileConfig projectileConfig;
     [SerializeField] private Transform muzzlePoint;
-
     [SerializeField] private TurnManager turnManager;
     [SerializeField] private PlayerId playerId;
 
     private ITankInputSource inputSource;
+
+    public TankConfig TankConfig
+    {
+        get { return tankConfig; }
+    }
 
     private void Awake()
     {
@@ -23,8 +26,10 @@ public class TankController : MonoBehaviour
 
     private void Update()
     {
-        if (IsTurnBlocked()) 
+        if (IsTurnBlocked())
+        {
             return;
+        }
 
         if (voiceNoteSelector != null && voiceNoteSelector.HasSelectedNote)
         {
@@ -33,7 +38,9 @@ public class TankController : MonoBehaviour
         }
 
         if (inputSource == null)
+        {
             return;
+        }
 
         HandleAim(inputSource.GetInputState());
     }
@@ -46,8 +53,10 @@ public class TankController : MonoBehaviour
             return;
         }
 
-        if (inputSource == null) 
+        if (inputSource == null)
+        {
             return;
+        }
 
         HandleMovement(inputSource.GetInputState());
     }
@@ -55,8 +64,10 @@ public class TankController : MonoBehaviour
     private bool IsTurnBlocked()
     {
         if (turnManager == null)
+        {
             return false;
-        
+        }
+
         return turnManager.IsPlayersTurn(playerId) == false;
     }
 
@@ -69,11 +80,18 @@ public class TankController : MonoBehaviour
     private void HandleAim(TankInputState inputState)
     {
         float input = inputState.AimAxis;
-        if (input == 0f) return;
+
+        if (input == 0f)
+        {
+            return;
+        }
 
         float z = gunPivot.localEulerAngles.z;
 
-        if (z > 180f) z -= 360f;
+        if (z > 180f)
+        {
+            z -= 360f;
+        }
 
         z += input * tankConfig.aimSpeed * Time.deltaTime;
         z = Mathf.Clamp(z, tankConfig.minAngle, tankConfig.maxAngle);
@@ -83,18 +101,26 @@ public class TankController : MonoBehaviour
 
     private void ApplySelectedNoteAngle()
     {
-        NoteMapping selectedNote = voiceNoteSelector.CurrentNote;
-        if (selectedNote == null)
+        if (voiceNoteSelector == null || projectileConfig == null || muzzlePoint == null)
+        {
             return;
+        }
 
+        NoteMapping selectedNote = voiceNoteSelector.CurrentNote;
+
+        if (selectedNote == null)
+        {
+            return;
+        }
+
+        float direction = tankConfig.shootDirection;
         Vector2 startPosition = muzzlePoint.position;
-        Vector2 targetPosition = new Vector2(selectedNote.landingX, projectileConfig.targetGroundY);
-
+        Vector2 targetPosition = new Vector2(transform.position.x + selectedNote.landingX * direction, projectileConfig.targetGroundY);
         float gravity = Mathf.Abs(Physics2D.gravity.y);
 
         Vector2 velocity = ProjectileTrajectoryUtility.CalculateLaunchVelocity(startPosition, targetPosition, gravity, projectileConfig.flightTime);
-
         float angle = ProjectileTrajectoryUtility.CalculateLaunchAngle(velocity);
+
         gunPivot.localRotation = Quaternion.Euler(0f, 0f, angle);
     }
 }
