@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ProjectileTrajectoryPreview : MonoBehaviour
@@ -37,19 +35,13 @@ public class ProjectileTrajectoryPreview : MonoBehaviour
             return;
         }
 
-        if (projectileLauncher != null && projectileLauncher.ShotActive)
+        if (projectileLauncher.ShotActive)
         {
             HidePreview();
             return;
         }
 
         if (ShouldShowPreview() == false)
-        {
-            HidePreview();
-            return;
-        }
-
-        if (muzzlePoint == null || projectileConfig == null || lineRenderer == null)
         {
             HidePreview();
             return;
@@ -70,35 +62,19 @@ public class ProjectileTrajectoryPreview : MonoBehaviour
 
     private bool ShouldShowPreview()
     {
-        if (voiceNoteSelector != null && voiceNoteSelector.HasSelectedNote)
+        if (voiceNoteSelector.HasSelectedNote)
         {
             return true;
         }
 
-        if (inputSource != null)
-        {
-            TankInputState inputState = inputSource.GetInputState();
-
-            if (Mathf.Abs(inputState.AimAxis) > 0.01f)
-            {
-                return true;
-            }
-        }
-
-        return false;
+        TankInputState inputState = inputSource.GetInputState();
+        return Mathf.Abs(inputState.AimAxis) > 0.01f;
     }
 
     private void HidePreview()
     {
-        if (lineRenderer != null)
-        {
-            lineRenderer.positionCount = 0;
-        }
-
-        if (landingMarker != null)
-        {
-            landingMarker.gameObject.SetActive(false);
-        }
+        lineRenderer.positionCount = 0;
+        landingMarker.gameObject.SetActive(false);
     }
 
     private void DrawTrajectory()
@@ -116,22 +92,22 @@ public class ProjectileTrajectoryPreview : MonoBehaviour
             lineRenderer.SetPosition(i, point);
         }
 
-        if (landingMarker != null)
-        {
-            landingMarker.gameObject.SetActive(true);
-        }
+        landingMarker.gameObject.SetActive(true);
     }
 
     private Vector2 GetLaunchVelocity(Vector2 startPosition)
     {
-        if (voiceNoteSelector != null && voiceNoteSelector.HasSelectedNote)
+        if (voiceNoteSelector.HasSelectedNote)
         {
             NoteMapping selectedNote = voiceNoteSelector.CurrentNote;
 
             if (selectedNote != null)
             {
                 float direction = tankController.TankConfig.shootDirection;
-                Vector2 targetPosition = new Vector2(tankController.transform.position.x + selectedNote.landingX * direction, projectileConfig.targetGroundY);
+                Vector2 targetPosition = new Vector2(
+                    tankController.transform.position.x + selectedNote.landingX * direction,
+                    projectileConfig.targetGroundY
+                );
                 float gravity = Mathf.Abs(Physics2D.gravity.y);
 
                 return ProjectileTrajectoryUtility.CalculateLaunchVelocity(startPosition, targetPosition, gravity, projectileConfig.flightTime);

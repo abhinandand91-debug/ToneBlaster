@@ -23,10 +23,7 @@ public class ProjectileLauncher : MonoBehaviour
     private float lastShotTime = -999f;
     private bool shotActive;
 
-    public bool ShotActive
-    {
-        get { return shotActive; }
-    }
+    public bool ShotActive => shotActive;
 
     private void Awake()
     {
@@ -35,12 +32,12 @@ public class ProjectileLauncher : MonoBehaviour
 
     private void Update()
     {
-        if (IsTurnBlocked())
+        if (shotActive)
         {
             return;
         }
 
-        if (shotActive)
+        if (IsTurnBlocked())
         {
             return;
         }
@@ -54,11 +51,6 @@ public class ProjectileLauncher : MonoBehaviour
 
             TryFire();
             voiceNoteSelector.ClearSelectedNote();
-            return;
-        }
-
-        if (inputSource == null)
-        {
             return;
         }
 
@@ -82,36 +74,16 @@ public class ProjectileLauncher : MonoBehaviour
 
     private bool ShouldAutoFire()
     {
-        if (voiceNoteSelector == null)
-        {
-            return false;
-        }
-
-        if (noteHoldConfig == null)
-        {
-            return false;
-        }
-
         if (voiceNoteSelector.HasSelectedNote == false)
         {
             return false;
         }
 
-        if (voiceNoteSelector.CurrentHoldTime < noteHoldConfig.requiredHoldTime)
-        {
-            return false;
-        }
-
-        return true;
+        return voiceNoteSelector.CurrentHoldTime >= noteHoldConfig.requiredHoldTime;
     }
 
     private void TryFire()
     {
-        if (projectilePool == null || projectileConfig == null || muzzlePoint == null)
-        {
-            return;
-        }
-
         if (Time.time < lastShotTime + projectileConfig.cooldown)
         {
             return;
@@ -144,11 +116,7 @@ public class ProjectileLauncher : MonoBehaviour
         projectile.Destroyed -= HandleProjectileDestroyed;
 
         Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
-
-        if (rb != null && projectilePool != null)
-        {
-            projectilePool.Release(rb);
-        }
+        projectilePool.Release(rb);
 
         shotActive = false;
 
@@ -160,51 +128,53 @@ public class ProjectileLauncher : MonoBehaviour
 
     private void ApplyLaunchVelocity(Rigidbody2D projectileRb)
     {
-        if (voiceNoteSelector != null && voiceNoteSelector.HasSelectedNote)
+        if (voiceNoteSelector.HasSelectedNote == false)
         {
-            NoteMapping selectedNote = voiceNoteSelector.CurrentNote;
-
-            if (selectedNote != null)
-            {
-                Vector2 startPosition = muzzlePoint.position;
-
-                float shootDirection = 1f;
-                if (tankController != null && tankController.TankConfig != null)
-                {
-                    shootDirection = tankController.TankConfig.shootDirection;
-                }
-
-                float tankX = tankController != null ? tankController.transform.position.x : startPosition.x;
-
-                Vector2 targetPosition = new Vector2(
-                    tankX + selectedNote.landingX * shootDirection,
-                    projectileConfig.targetGroundY
-                );
-
-                float gravity = Mathf.Abs(Physics2D.gravity.y);
-
-                Vector2 velocity = ProjectileTrajectoryUtility.CalculateLaunchVelocity(
-                    startPosition,
-                    targetPosition,
-                    gravity,
-                    projectileConfig.flightTime
-                );
-
-                projectileRb.velocity = velocity;
-
-                float angle = Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg;
-                projectileRb.rotation = angle;
-
-                return;
-            }
+            ApplyFallbackLaunchVelocity(projectileRb);
+            return;
         }
 
-        Vector2 fallbackDirection = ((Vector2)gunPivot.right).normalized;
-        Vector2 velocityFallback = fallbackDirection * projectileConfig.launchSpeed;
+        NoteMapping selectedNote = voiceNoteSelector.CurrentNote;
 
-        projectileRb.velocity = velocityFallback;
+        if (selectedNote == null)
+        {
+            ApplyFallbackLaunchVelocity(projectileRb);
+            return;
+        }
 
-        float angleFallback = Mathf.Atan2(velocityFallback.y, velocityFallback.x) * Mathf.Rad2Deg;
-        projectileRb.rotation = angleFallback;
+        Vector2 startPosition = muzzlePoint.position;
+
+        float shootDirection = tankController.TankConfig.shootDirection;
+        float tankX = tankController.transform.position.x;
+
+        Vector2 targetPosition = new Vector2(
+            tankX + selectedNote.landingX * shootDirection,
+            projectileConfig.targetGroundY
+        );
+
+        float gravity = Mathf.Abs(Physics2D.gravity.y);
+
+        Vector2 velocity = ProjectileTrajectoryUtility.CalculateLaunchVelocity(
+            startPosition,
+            targetPosition,
+            gravity,
+            projectileConfig.flightTime
+        );
+
+        projectileRb.velocity = velocity;
+
+        float angle = Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg;
+        projectileRb.rotation = angle;
+    }
+
+    private void ApplyFallbackLaunchVelocity(Rigidbody2D projectileRb)
+    {
+        Vector2 direction = ((Vector2)gunPivot.right).normalized;
+        Vector2 velocity = direction * projectileConfig.launchSpeed;
+
+        projectileRb.velocity = velocity;
+
+        float angle = Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg;
+        projectileRb.rotation = angle;
     }
 }
