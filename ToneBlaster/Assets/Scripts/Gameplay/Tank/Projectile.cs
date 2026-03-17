@@ -6,7 +6,7 @@
         private TankController ownerTank;
         private ProjectileConfig projectileConfig;
 
-        public event Action Destroyed;
+        public Action<Projectile> Destroyed;
         private bool hasImpacted = false;
 
         public void Initialize(TankController tank, ProjectileConfig config)
@@ -30,7 +30,7 @@
 
             RaiseImpactEvent(impactPoint);
 
-            Destroyed?.Invoke();
+            Destroyed?.Invoke(this);
             Destroy(gameObject);
         }
 
